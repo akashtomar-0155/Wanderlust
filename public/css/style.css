@@ -261,4 +261,27 @@ body {
     .tax-toggle {
         display: none;
     }
+
+    .filter p {
+        font-size: 0.9rem;     /* lagbhag 13px */
+        font-weight: 500;      /* thoda mota */
+    }
+
+    .f-info-socials i {
+        font-size: 1.45rem;     /* lagbhag 21px */
+    }
+
+}
+
+
+/* Navbar : Mobile View */
+
+@media (max-width: 767px) {
+    .navbar {
+        min-height: 5.5rem;
+    }
+
+    .brand-name {
+        font-size: 1.7rem;     /* optional */
+    }
 }
