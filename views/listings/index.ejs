@@ -1,130 +1,94 @@
 <% layout("/layouts/boilerplate") %>
-        <style>
-            #filters {
-                display: flex;
-                flex-wrap: wrap;
-                align-items: center;
-                gap: 0 clamp(1rem, 3vw, 2rem);
-            }
 
-            .filter {
-                text-align: center;
-                margin-top: 1rem;
-                opacity: 0.7;
-            }
+        <div class="filter-bar">
 
-            .filter a {
-                text-decoration: none;
-                color: inherit;
-            }
+            <button type="button" class="filter-arrow" id="leftArrow" aria-label="Scroll left">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
 
-            .active {
-                opacity: 1;
-                border-bottom: 2px solid black;
-            }
+            <div id="filters">
+                <div class="filter <%= selectedCategory === "Trending" ? "active" : "" %>">
+                    <a href="/listings?filterListings=Trending">
+                        <div><i class="fa-solid fa-fire"></i></div>
+                        <p>Trending</p>
+                    </a>
+                </div>
 
-            .filter:hover {
-                opacity: 1;
-                cursor: pointer;
-            }
+                <div class="filter <%= selectedCategory === "Rooms" ? "active" : "" %>">
+                    <a href="/listings?filterListings=Rooms">
+                        <div><i class="fa-solid fa-bed"></i></div>
+                        <p>Rooms</p>
+                    </a>
+                </div>
 
-            .filter p {
-                font-size: 0.8rem;
-            }
+                <div class="filter <%= selectedCategory === "Iconic cities" ? "active" : "" %>">
+                    <a href="/listings?filterListings=Iconic cities">
+                        <div><i class="fa-solid fa-mountain-city"></i></div>
+                        <p>Iconic cities</p>
+                    </a>
+                </div>
 
-            .tax-info {
-                display: none;
-            }
+                <div class="filter <%= selectedCategory === "Mountains" ? "active" : "" %>">
+                    <a href="/listings?filterListings=Mountains">
+                        <div><i class="fa-solid fa-mountain"></i></div>
+                        <p>Mountains</p>              
+                    </a>
+                </div>
 
-            .tax-toggle {
-                border: 1px solid black;
-                border-radius: 1rem;
-                height: 3.25rem;
-                padding: 1rem;
-                display: flex;
-                align-items: center;
-            }
+                <div class="filter <%= selectedCategory === "Castles" ? "active" : "" %>">
+                    <a href="/listings?filterListings=Castles">
+                        <div><i class="fa-brands fa-fort-awesome"></i></div>
+                        <p>Castles</p>
+                    </a>
+                </div>
 
-        </style>
+                <div class="filter <%= selectedCategory === "Amazing Pools" ? "active" : "" %>">
+                    <a href="/listings?filterListings=Amazing Pools">
+                        <div><i class="fa-solid fa-person-swimming"></i></div>
+                        <p>Amazing Pools</p>
+                    </a>
+                </div>
 
-        <div id="filters">
-            <div class="filter <%= selectedCategory === "Trending" ? "active" : "" %>">
-                <a href="/listings?filterListings=Trending">
-                    <div><i class="fa-solid fa-fire"></i></div>
-                    <p>Trending</p>
-                </a>
+                <div class="filter <%= selectedCategory === "Camping" ? "active" : "" %>">
+                    <a href="/listings?filterListings=Camping">
+                        <div><i class="fa-solid fa-campground"></i></div>
+                        <p>Camping</p>
+                    </a>
+                </div>
+
+                <div class="filter <%= selectedCategory === "Farms" ? "active" : "" %>">
+                    <a href="/listings?filterListings=Farms">
+                        <div><i class="fa-solid fa-cow"></i></div>
+                        <p>Farms</p>
+                    </a>
+                </div>
+
+                <div class="filter <%= selectedCategory === "Arctic" ? "active" : "" %>">
+                    <a href="/listings?filterListings=Arctic">
+                        <div><i class="fa-solid fa-snowflake"></i></div>
+                        <p>Arctic</p>
+                    </a>
+                </div>
+
+                <div class="filter <%= selectedCategory === "Beach" ? "active" : "" %>">
+                    <a href="/listings?filterListings=Beach">
+                        <div><i class="fa-solid fa-umbrella-beach"></i></div>
+                        <p>Beach</p>
+                    </a>
+                </div>
+
+                <div class="filter <%= selectedCategory === "Historic" ? "active" : "" %>">
+                    <a href="/listings?filterListings=Historic">
+                        <div><i class="fa-solid fa-landmark"></i></div>
+                        <p>Historic</p>
+                    </a>
+                </div>
+
             </div>
 
-            <div class="filter <%= selectedCategory === "Rooms" ? "active" : "" %>">
-                <a href="/listings?filterListings=Rooms">
-                    <div><i class="fa-solid fa-bed"></i></div>
-                    <p>Rooms</p>
-                </a>
-            </div>
-
-            <div class="filter <%= selectedCategory === "Iconic cities" ? "active" : "" %>">
-                <a href="/listings?filterListings=Iconic cities">
-                    <div><i class="fa-solid fa-mountain-city"></i></div>
-                    <p>Iconic cities</p>
-                </a>
-            </div>
-
-            <div class="filter <%= selectedCategory === "Mountains" ? "active" : "" %>">
-                <a href="/listings?filterListings=Mountains">
-                    <div><i class="fa-solid fa-mountain"></i></div>
-                    <p>Mountains</p>              
-                </a>
-            </div>
-
-            <div class="filter <%= selectedCategory === "Castles" ? "active" : "" %>">
-                <a href="/listings?filterListings=Castles">
-                    <div><i class="fa-brands fa-fort-awesome"></i></div>
-                    <p>Castles</p>
-                </a>
-            </div>
-
-            <div class="filter <%= selectedCategory === "Amazing Pools" ? "active" : "" %>">
-                <a href="/listings?filterListings=Amazing Pools">
-                    <div><i class="fa-solid fa-person-swimming"></i></div>
-                    <p>Amazing Pools</p>
-                </a>
-            </div>
-
-            <div class="filter <%= selectedCategory === "Camping" ? "active" : "" %>">
-                <a href="/listings?filterListings=Camping">
-                    <div><i class="fa-solid fa-campground"></i></div>
-                    <p>Camping</p>
-                </a>
-            </div>
-
-            <div class="filter <%= selectedCategory === "Farms" ? "active" : "" %>">
-                <a href="/listings?filterListings=Farms">
-                    <div><i class="fa-solid fa-cow"></i></div>
-                    <p>Farms</p>
-                </a>
-            </div>
-
-            <div class="filter <%= selectedCategory === "Arctic" ? "active" : "" %>">
-                <a href="/listings?filterListings=Arctic">
-                    <div><i class="fa-solid fa-snowflake"></i></div>
-                    <p>Arctic</p>
-                </a>
-            </div>
-
-            <div class="filter <%= selectedCategory === "Beach" ? "active" : "" %>">
-                <a href="/listings?filterListings=Beach">
-                    <div><i class="fa-solid fa-umbrella-beach"></i></div>
-                    <p>Beach</p>
-                </a>
-            </div>
-
-            <div class="filter <%= selectedCategory === "Historic" ? "active" : "" %>">
-                <a href="/listings?filterListings=Historic">
-                    <div><i class="fa-solid fa-landmark"></i></div>
-                    <p>Historic</p>
-                </a>
-            </div>
-
+            <button type="button" class="filter-arrow" id="rightArrow" aria-label="Scroll right">
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
 
             <div class="tax-toggle">
                 <div class="form-check-reverse form-switch">
@@ -133,9 +97,10 @@
                 </div>
             </div>
 
+
         </div>
 
-        <div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1 mt-3">
+        <div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1 mt-3 listing-grid">
             <% for (let listing of allListings) { %>
 
                 <a href="/listings/<%= listing._id %>" class="listing-link">
@@ -148,8 +113,10 @@
                             <p class="card-text">
                                 <b><%= listing.title %></b>
                                 <br>
-                                &#8377; <%= listing.price.toLocaleString("en-IN") %> / night
-                                <i class="tax-info">&nbsp; &nbsp; +18% GST</i>
+                                <% const rate = (listing.price <= 7500) ? 0.05 : 0.18; %>
+                                <% const total = Math.round(listing.price * (1 + rate)); %>
+                                <span class="base-price">&#8377; <%= listing.price.toLocaleString("en-IN") %> / night</span>
+                                <span class="total-price" style="display: none;">&#8377; <%= total.toLocaleString("en-IN") %> / night (incl. GST)</span>
                             </p>
                         </div>
 
@@ -159,17 +126,50 @@
         </div>
 
         <script>
+            // ---------- Tax button ----------
             let taxSwitch = document.getElementById("switchCheckDefault");
-            taxSwitch.addEventListener("click", () => {
-                let taxInfo = document.getElementsByClassName("tax-info");
-                // console.log(taxInfo);
-                for (info of taxInfo) {
-                    if (info.style.display != "inline") {
-                        info.style.display = "inline";
-                    } else {
-                        info.style.display = "none";
-                    }
-                }
-            })
-        </script>
 
+            taxSwitch.addEventListener("click", () => {
+                let basePrices = document.getElementsByClassName("base-price");
+                let totalPrices = document.getElementsByClassName("total-price");
+
+                for (let price of basePrices) {
+                    price.style.display = taxSwitch.checked ? "none" : "inline";
+                }
+                for (let price of totalPrices) {
+                    price.style.display = taxSwitch.checked ? "inline" : "none";
+                }
+            });
+
+            // ---------- Filters ----------
+            let filters = document.getElementById("filters");
+            let leftArrow = document.getElementById("leftArrow");
+            let rightArrow = document.getElementById("rightArrow");
+
+            function setupFilters() {
+                // 1. arrows dikhane hain ya nahi
+                if (filters.scrollWidth > filters.clientWidth) {
+                    leftArrow.style.display = "inline";
+                    rightArrow.style.display = "inline";
+                } else {
+                    leftArrow.style.display = "none";
+                    rightArrow.style.display = "none";
+                }
+
+                // 2. clicked filter ko beech mein lao
+                let active = document.querySelector(".filter.active");
+                if (active) {
+                    active.scrollIntoView({ inline: "center", block: "nearest" });
+                }
+            }
+
+            leftArrow.addEventListener("click", () => {
+                filters.scrollBy({ left: -200, behavior: "smooth" });
+            });
+            rightArrow.addEventListener("click", () => {
+                filters.scrollBy({ left: 200, behavior: "smooth" });
+            });
+
+            window.addEventListener("load", setupFilters);
+            window.addEventListener("resize", setupFilters);
+        </script>
